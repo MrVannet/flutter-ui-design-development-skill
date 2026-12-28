@@ -2,12 +2,12 @@
 
 **Version:** 1.0.0 · **Author:** VANNET
 
-One skill for Flutter design systems and the screens built on them. It combines `flutter-design-system` 1.2.0 and `flutter-ui-development` 1.2.0, and adds [`tapform_widget_components`](https://pub.dev/packages/tapform_widget_components) as the recommended, optional button and field library.
+One skill for Flutter design systems and the screens built on them. It covers tokens, themes, components, responsive layouts, UI states, accessibility, Khmer typography and UI audits. [`tapform_widget_components`](https://pub.dev/packages/tapform_widget_components) is the recommended, optional button and field library.
 
 ## Install
 Copy this folder to `~/.claude/skills/` (personal) or `.claude/skills/` (project) for Claude Code, or to your agent's skills folder. Invoke it with `/flutter-ui-design-development` in Claude Code or `$flutter-ui-design-development` in Codex.
 
-Don't install it next to the two original skills: they answer the same requests, so the agent may load the wrong one. It works alongside `flutter-project-structure`.
+It works alongside [`flutter-project-structure`](https://github.com/MrVannet/flutter-project-structure-skill).
 
 Example prompts:
 - Bootstrap a design system for my app with brand color #0F766E and a Khmer font.
