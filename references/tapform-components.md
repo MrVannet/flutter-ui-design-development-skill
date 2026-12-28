@@ -20,7 +20,7 @@
 It has no theme, tokens, cards, feedback, navigation or responsive layout: use `Ds*` or the app's own.
 
 ## Theme
-Colors, button shape, height and line height follow `ThemeData`. Field corners and motion do not, so register the extension in both themes:
+Colors, button shape, height and line height follow `ThemeData`. Field corners and motion do not, so register the extension in both themes. It also turns off the error shake, which closes the keyboard in 0.0.1 ([limits](#limits-in-001)):
 ```dart
 import 'core/design_system/design_system.dart';
 
@@ -35,7 +35,7 @@ final ThemeData darkTheme = AppTheme.dark(
   extensions: [dsTapformTheme(tokens: appTokens)],
 );
 ```
-In an app with its own theme, add a `TapformComponentsTheme` to the existing `extensions` list. Don't replace that list. Style in the theme, not per widget; use `customVariants` for roles such as `danger`.
+In an app with its own theme, add a `TapformComponentsTheme` to the existing `extensions` list. Don't replace that list, and set `textField: TapformTextFieldThemeData(motion: TapformTextFieldMotion(enableErrorShake: false))` there. Style in the theme, not per widget; use `customVariants` for roles such as `danger`.
 
 ## Translate every default string
 Defaults are English and are set per widget. In 0.0.1 the theme cannot translate them, and most named constructors do not accept every label. `TapformTextField.search`, for example, cannot translate its clear button. When a label is missing, use the default constructor with `type:` or `variant:`. Wrap it once in the app instead of repeating the strings:
@@ -136,7 +136,8 @@ class _SaveProfileFormState extends State<SaveProfileForm> {
 ## Limits in 0.0.1
 - The remove button on file chips is 32 px, and clear and password buttons in small fields are under 48 px. Use medium or larger fields on touch screens.
 - Error and helper text is cut off after one line, and the theme cannot change that. Pass `errorMaxLines` and `helperMaxLines` to `TapformTextField`'s default constructor for long or Khmer messages. Where a constructor lacks them, keep the message short.
-- With `textInputAction: TextInputAction.next`, a password field moves focus to its show/hide button and the keyboard closes. Give the next field a `FocusNode` and pass `onEditingComplete: nextFocus.requestFocus` to the password field.
+- The error shake recreates the text input, so the keyboard closes when the user taps or edits a field that has an error. `dsTapformTheme` turns it off; keep it off, and don't set `enableErrorShake: true` on a field.
+- `TextInputAction.next` moves focus to the nearest button instead of the next input, and the keyboard closes: after a password, its show/hide button; before a phone field, the country selector. Give the target field a `FocusNode` and pass `onEditingComplete: nextFocus.requestFocus` to the field before it.
 - The dropdown builds every item, so use autocomplete for very long lists.
 - `TapformButton.glass` and glass fields blur by default. Follow [glass](glass.md) before using them.
 - Flutter's own 167 ms label and border transition ignores reduced motion.

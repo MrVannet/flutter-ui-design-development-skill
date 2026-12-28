@@ -16,6 +16,9 @@ TapformComponentsTheme dsTapformTheme({DsTokens tokens = const DsTokens()}) =>
     TapformComponentsTheme(
       animationDuration: tokens.motionFast,
       textField: TapformTextFieldThemeData(
+        // In 0.0.1 the shake recreates the text input, which closes the
+        // keyboard when the user taps a field that has an error.
+        motion: const TapformTextFieldMotion(enableErrorShake: false),
         style: TapformTextFieldStyle(
           borderRadius: BorderRadius.circular(tokens.radius),
         ),

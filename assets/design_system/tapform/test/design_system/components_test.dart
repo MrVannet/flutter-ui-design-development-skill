@@ -15,6 +15,34 @@ Widget host(Widget child, {ThemeData? theme}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('keyboard stays open in a field with an error', (tester) async {
+    final form = GlobalKey<FormState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(extensions: [dsTapformTheme()]),
+        home: Scaffold(
+          body: Form(
+            key: form,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: const TapformTextField(label: 'Name', isRequired: true),
+          ),
+        ),
+      ),
+    );
+    form.currentState!.validate();
+    await tester.pumpAndSettle();
+    final input = tester.state(find.byType(EditableText));
+    await tester.tap(find.byType(EditableText));
+    // Typing and clearing validates again while the keyboard is open.
+    await tester.enterText(find.byType(EditableText), 'a');
+    await tester.enterText(find.byType(EditableText), '');
+    form.currentState!.validate();
+    for (var frame = 0; frame < 60; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(tester.state(find.byType(EditableText)), same(input));
+    expect(tester.testTextInput.isVisible, isTrue);
+  });
   testWidgets('Next leaves a password field with an explicit focus node', (
     tester,
   ) async {

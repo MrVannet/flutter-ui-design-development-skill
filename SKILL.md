@@ -4,7 +4,7 @@ description: Build, migrate, audit and validate Flutter design systems and the s
 license: MIT
 metadata:
   author: VANNET
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Flutter UI Design & Development

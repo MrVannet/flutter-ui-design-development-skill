@@ -8,7 +8,8 @@
 6. Don't `pumpAndSettle` during an endless loading animation; pump fixed frames.
 7. Golden tests: pin platform, SDK, fonts, theme and size. Review images, and never auto-approve changes. None are bundled.
 8. Use integration tests for navigation and permission flows, without fake credentials.
-9. Check TalkBack, VoiceOver, keyboard and performance on real devices. Automated tests do not replace this.
+9. For forms on a real device: submit with errors, tap an invalid field, type, and press Next through every field. The keyboard must stay open.
+10. Check TalkBack, VoiceOver, keyboard and performance on real devices. Automated tests do not replace this.
 
 The design system installs its own tests in `test/design_system`. Run them after changing tokens, theme or components. To look at every component: `flutter run -t lib/design_system_preview.dart`.
 
