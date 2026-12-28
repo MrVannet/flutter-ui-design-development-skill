@@ -4,7 +4,7 @@ description: Build, migrate, audit and validate Flutter design systems and the s
 license: MIT
 metadata:
   author: VANNET
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Flutter UI Design & Development
@@ -48,7 +48,7 @@ Add by topic:
 1. **Inspect** CLAUDE.md, AGENTS.md, working-tree status, pubspec.yaml and lock, SDK, theme, fonts, localization, routing, shared widgets and packages, feature folders and BLoC contracts. Record existing analyzer and test failures. Ask only about decisions that block safe work, such as brand colors or missing behavior.
 2. **Plan** the audience, primary action, states and constraints for a screen; the roles, component states and first slice for a design system. In screenshots, separate requirements from decoration.
 3. **Choose components** once per app: its own `App*` widgets, else `Tapform*`, else `Ds*`. See [components](references/components.md).
-4. **Bootstrap only:** dry-run the generator, resolve conflicts with the user, then add `--apply`. Connect `AppTheme` in `MaterialApp`. Run it before formatting, because a rerun treats reformatted files as conflicts.
+4. **Bootstrap only:** dry-run the generator, resolve conflicts with the user, then add `--apply`. Connect `AppTheme` in `MaterialApp`. Run it before formatting, because a rerun treats reformatted files as conflicts. If the app's SDK constraint starts below Dart 3.7, [format the new files](references/testing.md) once afterwards.
 5. **Build** from local constraints (compact <600, medium 600–839, expanded >=840 px) with theme roles and tokens. Keep views declarative: render state, send intents; the Cubit/BLoC is the ViewModel.
 6. **Test** states, retry, disabled actions, narrow and wide layouts, 2x text, light and dark, semantics, and real English and Khmer copy.
 7. **Report** changed files, reasons, commands actually run with results, and what was not checked. Self-check with the [checklist](references/audit.md#checklist).

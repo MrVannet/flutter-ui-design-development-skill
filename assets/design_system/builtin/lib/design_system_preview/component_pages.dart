@@ -155,10 +155,10 @@ class _FormsPageState extends State<FormsPage> {
             hint: 'name@example.com',
             keyboardType: TextInputType.emailAddress,
           ),
+          DsTextField(label: 'Password', obscureText: true),
           DsTextField(
-            label: 'Password',
-            obscureText: true,
-            suffix: Icon(Icons.lock_outline),
+            label: 'Server error',
+            errorText: 'អ៊ីមែលនេះមានគណនីរួចហើយ | This email is already in use',
           ),
           DsTextField(label: 'Multiple lines', maxLines: 3),
           DsTextField(label: 'Disabled', enabled: false),

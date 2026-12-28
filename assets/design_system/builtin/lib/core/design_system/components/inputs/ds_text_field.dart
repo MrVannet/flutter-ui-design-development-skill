@@ -1,50 +1,100 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-class DsTextField extends StatelessWidget {
+/// A labelled form field.
+///
+/// With [obscureText] it shows a button that reveals the text, unless [suffix]
+/// takes its place. Pass translations for [showLabel] and [hideLabel].
+class DsTextField extends StatefulWidget {
   const DsTextField({
     super.key,
     required this.label,
     this.controller,
     this.validator,
     this.onChanged,
+    this.onSubmitted,
     this.obscureText = false,
     this.enabled = true,
     this.keyboardType,
+    this.textInputAction,
+    this.inputFormatters,
     this.prefixIcon,
     this.suffix,
     this.maxLines = 1,
     this.hint,
+    this.errorText,
     this.autofillHints,
     this.focusNode,
+    this.showLabel = 'Show text',
+    this.hideLabel = 'Hide text',
   }) : assert(!obscureText || maxLines == 1);
-  final String label;
+  final String label, showLabel, hideLabel;
   final String? hint;
+
+  /// An error from outside the form, such as a server response. It does not
+  /// block validation; a [validator] error is shown first. Clear it when the
+  /// user edits the field.
+  final String? errorText;
   final TextEditingController? controller;
   final FormFieldValidator<String>? validator;
-  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onChanged, onSubmitted;
   final bool obscureText, enabled;
   final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final List<TextInputFormatter>? inputFormatters;
   final IconData? prefixIcon;
   final Widget? suffix;
   final int maxLines;
   final Iterable<String>? autofillHints;
   final FocusNode? focusNode;
+
+  @override
+  State<DsTextField> createState() => _DsTextFieldState();
+}
+
+class _DsTextFieldState extends State<DsTextField> {
+  bool _revealed = false;
+
+  @override
+  void didUpdateWidget(DsTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Without the button, the user could not hide the text again.
+    if (!widget.obscureText || widget.suffix != null) _revealed = false;
+  }
+
   @override
   Widget build(BuildContext context) => TextFormField(
-    controller: controller,
-    validator: validator,
-    onChanged: onChanged,
-    obscureText: obscureText,
-    enabled: enabled,
-    keyboardType: keyboardType,
-    maxLines: maxLines,
-    autofillHints: autofillHints,
-    focusNode: focusNode,
+    controller: widget.controller,
+    validator: widget.validator,
+    onChanged: widget.onChanged,
+    onFieldSubmitted: widget.onSubmitted,
+    obscureText: widget.obscureText && !_revealed,
+    autocorrect: !widget.obscureText,
+    enableSuggestions: !widget.obscureText,
+    enabled: widget.enabled,
+    keyboardType: widget.keyboardType,
+    textInputAction: widget.textInputAction,
+    inputFormatters: widget.inputFormatters,
+    maxLines: widget.maxLines,
+    autofillHints: widget.autofillHints,
+    focusNode: widget.focusNode,
     decoration: InputDecoration(
-      labelText: label,
-      hintText: hint,
-      prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
-      suffixIcon: suffix,
+      labelText: widget.label,
+      hintText: widget.hint,
+      errorText: widget.errorText,
+      prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
+      suffixIcon:
+          widget.suffix ?? (widget.obscureText ? _revealButton() : null),
+    ),
+  );
+
+  Widget _revealButton() => IconButton(
+    tooltip: _revealed ? widget.hideLabel : widget.showLabel,
+    onPressed: widget.enabled
+        ? () => setState(() => _revealed = !_revealed)
+        : null,
+    icon: Icon(
+      _revealed ? Icons.visibility_off_outlined : Icons.visibility_outlined,
     ),
   );
 }

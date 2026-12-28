@@ -1,6 +1,7 @@
 // The template cannot know the host package name, so it imports lib relatively.
 // ignore_for_file: avoid_relative_lib_imports
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../lib/core/design_system/design_system.dart';
@@ -74,6 +75,81 @@ void main() {
     expect(key.currentState!.validate(), isFalse);
     await tester.pump();
     expect(find.text('Required'), findsOneWidget);
+  });
+  testWidgets('password can be shown and hidden', (tester) async {
+    bool obscured() =>
+        tester.widget<EditableText>(find.byType(EditableText)).obscureText;
+    await tester.pumpWidget(
+      host(const DsTextField(label: 'Password', obscureText: true)),
+    );
+    expect(obscured(), isTrue);
+    expect(
+      tester.getSize(find.byType(IconButton)).shortestSide,
+      greaterThanOrEqualTo(48),
+    );
+    await tester.tap(find.byTooltip('Show text'));
+    await tester.pump();
+    expect(obscured(), isFalse);
+    await tester.tap(find.byTooltip('Hide text'));
+    await tester.pump();
+    expect(obscured(), isTrue);
+  });
+  testWidgets('keyboard action, submit and formatters reach the field', (
+    tester,
+  ) async {
+    String? submitted;
+    await tester.pumpWidget(
+      host(
+        DsTextField(
+          label: 'Code',
+          textInputAction: TextInputAction.send,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          onSubmitted: (value) => submitted = value,
+        ),
+      ),
+    );
+    await tester.enterText(find.byType(DsTextField), 'a1b2');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    expect(submitted, '12');
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).textInputAction,
+      TextInputAction.send,
+    );
+  });
+  testWidgets('validator error is shown before a server error', (tester) async {
+    final key = GlobalKey<FormState>();
+    await tester.pumpWidget(
+      host(
+        Form(
+          key: key,
+          child: DsTextField(
+            label: 'Email',
+            errorText: 'Already in use',
+            validator: (value) => (value ?? '').isEmpty ? 'Required' : null,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Already in use'), findsOneWidget);
+    expect(key.currentState!.validate(), isFalse);
+    await tester.pumpAndSettle();
+    expect(find.text('Required'), findsOneWidget);
+    expect(find.text('Already in use'), findsNothing);
+    await tester.enterText(find.byType(DsTextField), 'a@example.com');
+    expect(key.currentState!.validate(), isTrue);
+  });
+  testWidgets('stepper announces what its value means', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      host(
+        DsQuantityStepper(value: 3, valueLabel: 'Tickets', onChanged: (_) {}),
+      ),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Tickets')),
+      isSemantics(label: 'Tickets', value: '3', isLiveRegion: true),
+    );
+    handle.dispose();
   });
   testWidgets('loading button still announces its action', (tester) async {
     final handle = tester.ensureSemantics();

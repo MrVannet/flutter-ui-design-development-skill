@@ -119,11 +119,16 @@ class DsQuantityStepper extends StatelessWidget {
     this.max = 99,
     this.decreaseLabel = 'Decrease',
     this.increaseLabel = 'Increase',
+    this.valueLabel = 'Quantity',
   }) : assert(min <= max),
        assert(value >= min && value <= max);
   final int value, min, max;
   final ValueChanged<int>? onChanged;
   final String decreaseLabel, increaseLabel;
+
+  /// Spoken with the value, such as "Quantity, 3". Pass a translation that
+  /// says what is counted.
+  final String valueLabel;
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -135,7 +140,15 @@ class DsQuantityStepper extends StatelessWidget {
             ? () => onChanged!(value - 1)
             : null,
       ),
-      Text('$value', style: Theme.of(context).textTheme.titleMedium),
+      Semantics(
+        container: true,
+        liveRegion: true,
+        label: valueLabel,
+        value: '$value',
+        child: ExcludeSemantics(
+          child: Text('$value', style: Theme.of(context).textTheme.titleMedium),
+        ),
+      ),
       DsIconButton(
         icon: Icons.add,
         tooltip: increaseLabel,

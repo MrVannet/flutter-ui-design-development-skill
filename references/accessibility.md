@@ -5,7 +5,7 @@
 - Keep system text scaling enabled; allow labels to wrap, use scroll, avoid clipped content. Do not rely on color alone; add text/icons.
 - Use native focus traversal and visible focus, Form validation messages, input labels, and correct keyboard type.
 - Respect reduced motion, high contrast and user transparency preferences. Provide RTL-sensitive alignment (EdgeInsetsDirectional etc.) and test Khmer fonts.
-- Translate screen-reader text too: `DsFeedback.kindLabel`, `DsButton.loadingLabel` and every `Tapform*` string (see [Tapform components](tapform-components.md#translate-every-default-string)).
+- Translate screen-reader text too: `DsFeedback.kindLabel`, `DsButton.loadingLabel`, the `DsTextField` and `DsQuantityStepper` labels, and every `Tapform*` string (see [Tapform components](tapform-components.md#translate-every-default-string)).
 - Run Flutter accessibility guideline tests when feasible and manually test TalkBack/VoiceOver, keyboard navigation, 200% text, dark/high contrast. Automated tests are not certification.
 
 ## Example: Khmer and RTL text

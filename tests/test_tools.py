@@ -2,6 +2,7 @@
 import contextlib
 import io
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -119,6 +120,24 @@ class DemoTests(Temp):
         dest = self.dir / "missing/demo"
         self.assertNotEqual(run("materialize_demo.py", dest).returncode, 0)
         self.assertFalse(dest.parent.exists())
+
+class MigrationScanTests(Temp):
+    def test_scan_finds_hardcoded_values(self):
+        guide = (ROOT / "references/migration.md").read_text(encoding="utf-8")
+        script = re.search(r"^```bash\n(.*?)^```", guide, re.M | re.S)[1]
+        hits = ["EdgeInsets.all(16)", "EdgeInsetsDirectional.only(start: 16)",
+                "SizedBox(height: 8)", "SizedBox.square(dimension: 20)",
+                "BorderRadius.circular(12)", "BorderRadiusDirectional.circular(12)",
+                "Duration(milliseconds: 200)", "Duration(seconds: 1)",
+                "Color(0xFF2563EB)", "TextStyle(fontSize: 14)"]
+        misses = ["EdgeInsetsDirectional.all(tokens.spaceM)", "SizedBox(height: tokens.spaceS)",
+                  "BorderRadius.circular(tokens.radius)", "DsStatusColors.of(context)"]
+        (self.dir / "lib").mkdir()
+        (self.dir / "lib/a.dart").write_text("\n".join(hits + misses) + "\n")
+        out = subprocess.run(["bash", "-c", script], cwd=self.dir, text=True, capture_output=True)
+        self.assertEqual(out.stderr, "")
+        found = {int(line.split(":")[1]) for line in out.stdout.splitlines()}
+        self.assertEqual(found, set(range(1, len(hits) + 1)))
 
 class ValidatorTests(Temp):
     def test_skill_is_valid(self):
