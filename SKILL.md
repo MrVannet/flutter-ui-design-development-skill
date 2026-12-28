@@ -1,6 +1,7 @@
 ---
 name: flutter-ui-design-development
 description: Build, migrate, audit and validate Flutter design systems and the screens on top of them. Covers design tokens, Material 3 light/dark themes, English and Khmer typography, shared components, tapform_widget_components buttons and form fields, adaptive phone and tablet layouts, forms, loading/empty/error states, accessibility, motion, glass-inspired surfaces and BLoC/Cubit MVVM views. Use for Flutter screens, UI redesigns and refactors, theme setup, replacing hardcoded colors and spacing, component libraries, form fields, responsive layouts and UI reviews, while preserving existing architecture and behavior.
+license: MIT
 metadata:
   author: VANNET
   version: "1.0.0"

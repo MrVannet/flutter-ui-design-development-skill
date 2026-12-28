@@ -69,3 +69,6 @@ python3 -m unittest discover -s tests        # scripts
 python3 scripts/validate_snippets.py         # analyzes Dart examples in the guides; needs Flutter
 ```
 After changing Dart templates, also generate a `tapform` app, a `builtin` app and the demo, and run `validate_flutter.py` on each. When a new package version comes out, recheck `references/tapform-components.md` and the version in `assets/demo/pubspec.yaml`. Record what you ran in [VALIDATION.md](VALIDATION.md).
+
+## License
+MIT. See [LICENSE](LICENSE).
