@@ -1,0 +1,2 @@
+# Platform adaptation
+Keep design tokens shared; use Material 3 by default for consistent branding. DsAdaptiveSwitch uses Switch.adaptive for platform-appropriate control rendering. For platform-specific dialogs or navigation choose Cupertino or Material explicitly while preserving content, semantics and business callbacks. Do not imitate proprietary interfaces pixel-for-pixel. Check desktop keyboard and hover, iOS safe areas and Android back conventions. Preserve existing localization and state management.

@@ -1,0 +1,21 @@
+/// Demo translations: have a native speaker review them before shipping.
+const Map<String, String> trKM = {
+  'error': 'កំហុស',
+  'retry': 'ព្យាយាមម្តងទៀត',
+  'refresh': 'ផ្ទុកឡើងវិញ',
+  'please_wait': 'សូមរង់ចាំ។',
+  'please_try_again': 'សូមព្យាយាមម្តងទៀត។',
+  'catalog_title': 'សម្ភារៈលើតុ',
+  'catalog_heading': 'ស្វែងរកសម្ភារៈប្រើប្រាស់ប្រចាំថ្ងៃ',
+  'catalog_search': 'ស្វែងរកក្នុងបញ្ជី',
+  'catalog_clear_search': 'សម្អាតការស្វែងរក',
+  'catalog_loading': 'កំពុងផ្ទុកបញ្ជី',
+  'catalog_failed': 'មិនអាចផ្ទុកបញ្ជីបានទេ',
+  'catalog_refresh_failed': 'មិនអាចផ្ទុកឡើងវិញបានទេ។ កំពុងបង្ហាញបញ្ជីមុន។',
+  'catalog_empty': 'បញ្ជីទទេ',
+  'catalog_empty_message': 'មិនទាន់មានទំនិញនៅឡើយទេ។',
+  'catalog_no_results': 'រកមិនឃើញទំនិញទេ',
+  'catalog_no_results_message': 'សូមសាកល្បងស្វែងរកពាក្យផ្សេង។',
+  'catalog_result_one': 'រកឃើញទំនិញ 1',
+  'catalog_result_many': 'រកឃើញទំនិញ {n}',
+};

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flutter UI Design & Development"
+  short_description: "Build Flutter design systems and polished screens"
+  default_prompt: "Use $flutter-ui-design-development to build or improve my Flutter design system or screen."
