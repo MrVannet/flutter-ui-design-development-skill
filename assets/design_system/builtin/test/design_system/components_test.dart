@@ -1,6 +1,7 @@
 // The template cannot know the host package name, so it imports lib relatively.
 // ignore_for_file: avoid_relative_lib_imports
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,6 +14,24 @@ Widget host(Widget child) => MaterialApp(
 );
 
 void main() {
+  testWidgets('long error message is not cut off', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    const message = 'អ៊ីមែលនេះមានគណនីរួចហើយ Try another';
+    await tester.pumpWidget(
+      host(
+        const SizedBox(
+          width: 288,
+          child: DsTextField(label: 'Email', errorText: message),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final text = tester.renderObject<RenderParagraph>(
+      find.descendant(of: find.text(message), matching: find.byType(RichText)),
+    );
+    expect(text.didExceedMaxLines, isFalse);
+  });
   testWidgets('button callback and loading guard', (tester) async {
     var count = 0;
     await tester.pumpWidget(
@@ -93,6 +112,56 @@ void main() {
     await tester.tap(find.byTooltip('Hide text'));
     await tester.pump();
     expect(obscured(), isTrue);
+  });
+  testWidgets('Next on a password goes to the next field', (tester) async {
+    bool focused(int index) => tester
+        .widget<EditableText>(find.byType(EditableText).at(index))
+        .focusNode
+        .hasFocus;
+    await tester.pumpWidget(
+      host(
+        const Column(
+          children: [
+            DsTextField(
+              label: 'Password',
+              obscureText: true,
+              textInputAction: TextInputAction.next,
+            ),
+            DsTextField(label: 'Confirm'),
+          ],
+        ),
+      ),
+    );
+    await tester.tap(find.byType(EditableText).first);
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    expect(focused(1), isTrue);
+    expect(tester.testTextInput.isVisible, isTrue);
+    // Tab still reaches the show button.
+    await tester.tap(find.byType(EditableText).first);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    expect(focused(0) || focused(1), isFalse);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(find.byTooltip('Hide text'), findsOneWidget);
+  });
+  testWidgets('stepper fits a narrow card with large text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final width in [100.0, 136.0, 160.0]) {
+      await tester.pumpWidget(
+        host(
+          SizedBox(
+            width: width,
+            child: DsQuantityStepper(value: 12, onChanged: (_) {}),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    }
   });
   testWidgets('keyboard action, submit and formatters reach the field', (
     tester,

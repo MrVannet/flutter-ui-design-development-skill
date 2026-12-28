@@ -99,6 +99,9 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(style: buttonStyle),
       outlinedButtonTheme: OutlinedButtonThemeData(style: buttonStyle),
       inputDecorationTheme: InputDecorationTheme(
+        // The default is one line, which cuts off long or Khmer messages.
+        errorMaxLines: 5,
+        helperMaxLines: 5,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(tokens.radius),
         ),

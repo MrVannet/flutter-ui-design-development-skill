@@ -78,4 +78,4 @@ class _ProfileFormState extends State<ProfileForm> {
 ## Navigation that keeps page state
 Avoid returning two different trees per width: the page loses scroll position and form input on rotation. `DsNavigation` uses a bottom bar below 600 px and a rail from 600 px, and keeps the body in one keyed slot. In an app without the design system, copy that pattern from `assets/design_system/base/lib/core/design_system/components/navigation/ds_navigation.dart`.
 
-With go_router, pass the existing `StatefulNavigationShell` as `body` and its `currentIndex` and `goBranch` as the selection; don't add a second navigator. Check the rail in short landscape windows, where many destinations may not fit.
+With go_router, pass the existing `StatefulNavigationShell` as `body` and its `currentIndex` and `goBranch` as the selection; don't add a second navigator. The rail in `DsNavigation` scrolls when its items do not fit, such as with large text in landscape. If you build your own rail, handle that case.

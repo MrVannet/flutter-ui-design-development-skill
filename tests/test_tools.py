@@ -40,6 +40,7 @@ class GeneratorTests(Temp):
     def test_auto_follows_the_dependency(self):
         for text, expected in (
             (PLAIN, "builtin"), (WITH_PACKAGE, "tapform"),
+            (PLAIN + '  "tapform_widget_components": any\n', "tapform"),
             (PLAIN + "dev_dependencies:\n  tapform_widget_components: any\n", "builtin"),
             (PLAIN + "  # tapform_widget_components: ^0.0.1\n", "builtin"),
         ):

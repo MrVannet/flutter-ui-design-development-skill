@@ -20,7 +20,7 @@ def has_package(project):
     """True if the pubspec lists the package under dependencies."""
     text = (Path(project) / "pubspec.yaml").read_text(encoding="utf-8")
     block = re.search(r"^dependencies:[^\n]*\n((?:[ \t#][^\n]*\n|\r?\n)*)", text + "\n", re.M)
-    return bool(block and re.search(rf"^[ \t]+{PACKAGE}[ \t]*:", block[1], re.M))
+    return bool(block and re.search(rf"^[ \t]+['\"]?{PACKAGE}['\"]?[ \t]*:", block[1], re.M))
 
 def template(components):
     """Map each destination path to its source file."""

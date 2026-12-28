@@ -130,8 +130,10 @@ class DsQuantityStepper extends StatelessWidget {
   /// says what is counted.
   final String valueLabel;
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) => Wrap(
+    // Wraps instead of overflowing when large text meets a narrow card.
+    alignment: WrapAlignment.center,
+    crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       DsIconButton(
         icon: Icons.remove,

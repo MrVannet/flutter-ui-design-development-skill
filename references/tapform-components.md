@@ -113,6 +113,7 @@ class _SaveProfileFormState extends State<SaveProfileForm> {
               controller: _name,
               isRequired: true,
               requiredMessage: 'Enter a name',
+              errorMaxLines: 5,
             ),
             TapformButton.primary(label: 'Save', onPressed: _save),
             TapformButton.text(
@@ -134,6 +135,8 @@ class _SaveProfileFormState extends State<SaveProfileForm> {
 
 ## Limits in 0.0.1
 - The remove button on file chips is 32 px, and clear and password buttons in small fields are under 48 px. Use medium or larger fields on touch screens.
+- Error and helper text is cut off after one line, and the theme cannot change that. Pass `errorMaxLines` and `helperMaxLines` to `TapformTextField`'s default constructor for long or Khmer messages. Where a constructor lacks them, keep the message short.
+- With `textInputAction: TextInputAction.next`, a password field moves focus to its show/hide button and the keyboard closes. Give the next field a `FocusNode` and pass `onEditingComplete: nextFocus.requestFocus` to the password field.
 - The dropdown builds every item, so use autocomplete for very long lists.
 - `TapformButton.glass` and glass fields blur by default. Follow [glass](glass.md) before using them.
 - Flutter's own 167 ms label and border transition ignores reduced motion.

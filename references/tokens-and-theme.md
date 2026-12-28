@@ -23,6 +23,7 @@ MaterialApp buildApp(Widget home) => MaterialApp(
 - With the Tapform set, also pass `extensions: [dsTapformTheme()]`. Use the same `DsTokens` in both.
 - Pass the app's own theme extensions through `extensions` too.
 - If the app's theme must stay, add `DsTokens` and `DsStatusColors` to its existing `extensions` list instead of using `AppTheme`. `DsTokens.of` falls back to defaults when the extension is missing.
+- `AppTheme` lets field errors and helper text use five lines; Flutter's default cuts them after one. `Tapform*` fields ignore this ([limits](tapform-components.md#limits-in-001)). In an app that keeps its own theme, suggest `errorMaxLines` in its `inputDecorationTheme`.
 - **Never change the global theme for a request about one screen.**
 
 ## Color

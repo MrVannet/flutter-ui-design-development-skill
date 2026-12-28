@@ -118,6 +118,57 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('count 1'), findsOneWidget);
   });
+  testWidgets('rail scrolls with large text in landscape', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(740, 360);
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    var selected = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: DsNavigation(
+          destinations: [
+            for (var i = 0; i < 5; i++)
+              DsDestination(label: 'Item $i', icon: Icons.home),
+          ],
+          selectedIndex: selected,
+          onSelected: (value) => selected = value,
+          body: const SizedBox(),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getSize(find.byType(NavigationRail)).height,
+      greaterThan(360),
+    );
+    await tester.ensureVisible(find.text('Item 4'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Item 4'));
+    expect(selected, 4);
+  });
+  testWidgets('long confirmation scrolls and keeps its buttons', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 480);
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await tester.pumpWidget(host(const SizedBox()));
+    final result = showDsConfirmation(
+      tester.element(find.byType(SizedBox).first),
+      title: 'Delete this address?',
+      message: 'A long explanation. ' * 20,
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Confirm'));
+    await tester.pumpAndSettle();
+    expect(await result, isTrue);
+  });
   test('every text role has room for Khmer marks', () {
     for (final theme in [AppTheme.light(), AppTheme.dark()]) {
       final t = theme.textTheme;

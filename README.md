@@ -1,6 +1,6 @@
 # Flutter UI Design & Development Agent Skill
 
-**Version:** 1.1.0 · **Author:** VANNET
+**Version:** 1.1.1 · **Author:** VANNET
 
 One skill for Flutter design systems and the screens built on them. It covers tokens, themes, components, responsive layouts, UI states, accessibility, Khmer typography and UI audits. [`tapform_widget_components`](https://pub.dev/packages/tapform_widget_components) is the recommended, optional button and field library.
 

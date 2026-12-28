@@ -38,17 +38,19 @@ class DsNavigation extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!compact)
-                  NavigationRail(
-                    selectedIndex: selectedIndex,
-                    onDestinationSelected: onSelected,
-                    labelType: NavigationRailLabelType.all,
-                    destinations: [
-                      for (final d in destinations)
-                        NavigationRailDestination(
-                          icon: Icon(d.icon),
-                          label: Text(d.label),
-                        ),
-                    ],
+                  _ScrollableRail(
+                    child: NavigationRail(
+                      selectedIndex: selectedIndex,
+                      onDestinationSelected: onSelected,
+                      labelType: NavigationRailLabelType.all,
+                      destinations: [
+                        for (final d in destinations)
+                          NavigationRailDestination(
+                            icon: Icon(d.icon),
+                            label: Text(d.label),
+                          ),
+                      ],
+                    ),
                   ),
                 Expanded(
                   key: const ValueKey('ds-navigation-body'),
@@ -71,4 +73,21 @@ class DsNavigation extends StatelessWidget {
       },
     );
   }
+}
+
+/// Fills the height, and scrolls when the items do not fit, such as with large
+/// text on a phone in landscape.
+class _ScrollableRail extends StatelessWidget {
+  const _ScrollableRail({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      primary: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: IntrinsicHeight(child: child),
+      ),
+    ),
+  );
 }

@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../lib/core/design_system/design_system.dart';
@@ -14,6 +15,55 @@ Widget host(Widget child, {ThemeData? theme}) => MaterialApp(
 );
 
 void main() {
+  testWidgets('Next leaves a password field with an explicit focus node', (
+    tester,
+  ) async {
+    final next = FocusNode();
+    addTearDown(next.dispose);
+    await tester.pumpWidget(
+      host(
+        Column(
+          children: [
+            TapformTextField(
+              type: TapformTextFieldType.password,
+              label: 'Password',
+              textInputAction: TextInputAction.next,
+              onEditingComplete: next.requestFocus,
+            ),
+            TapformTextField(label: 'Confirm', focusNode: next),
+          ],
+        ),
+      ),
+    );
+    await tester.tap(find.byType(EditableText).first);
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    expect(next.hasFocus, isTrue);
+    expect(tester.testTextInput.isVisible, isTrue);
+  });
+  testWidgets('long error message is not cut off', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    const message = 'អ៊ីមែលនេះមានគណនីរួចហើយ Try another';
+    await tester.pumpWidget(
+      host(
+        const SizedBox(
+          width: 288,
+          child: TapformTextField(
+            label: 'Email',
+            errorText: message,
+            errorMaxLines: 5,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final text = tester.renderObject<RenderParagraph>(
+      find.descendant(of: find.text(message), matching: find.byType(RichText)),
+    );
+    expect(text.didExceedMaxLines, isFalse);
+  });
   testWidgets('button follows the theme in light and dark', (tester) async {
     for (final theme in [
       AppTheme.light(extensions: [dsTapformTheme()]),
